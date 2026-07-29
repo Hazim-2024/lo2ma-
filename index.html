@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لقمة — نبني حضوركم الرقمي زي ما بتطبخوا أكلكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@500;600;700&family=Cairo:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1B3B2F;
+    --green-darker:#122820;
+    --paper:#F1E9D8;
+    --paper-soft:#E7DCC4;
+    --brass:#C9A24B;
+    --brass-bright:#E1C173;
+    --brick:#8A3324;
+    --ink:#221C14;
+    --ink-soft:#5B4E3D;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Cairo', sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--brass); color:var(--green-darker);}
+
+  h1,h2,h3{font-family:'El Messiri', serif; font-weight:700;}
+  .wordmark{font-family:'Aref Ruqaa', serif;}
+
+  /* ===== COVER ===== */
+  .cover{
+    min-height:100vh;
+    background:radial-gradient(120% 90% at 50% -10%, var(--green-deep) 0%, var(--green-darker) 70%);
+    color:var(--paper);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 24px 80px;
+    position:relative;
+  }
+  .cover-frame{
+    border:1px solid rgba(201,162,75,0.55);
+    padding:56px 40px;
+    max-width:640px;
+    width:100%;
+    position:relative;
+  }
+  .cover-frame::before,
+  .cover-frame::after{
+    content:"";
+    position:absolute;
+    width:18px; height:18px;
+    border:1px solid var(--brass);
+  }
+  .cover-frame::before{top:-1px; right:-1px; border-left:none; border-bottom:none;}
+  .cover-frame::after{bottom:-1px; left:-1px; border-right:none; border-top:none;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.35em;
+    font-size:11px;
+    color:var(--brass-bright);
+    margin-bottom:22px;
+    text-transform:uppercase;
+  }
+  .cover h1{
+    font-size:clamp(64px, 13vw, 128px);
+    line-height:.95;
+    color:var(--paper);
+    text-shadow:0 0 40px rgba(201,162,75,0.15);
+  }
+  .cover-rule{
+    width:64px; height:1px; background:var(--brass);
+    margin:26px auto;
+  }
+  .cover-tag{
+    font-size:clamp(17px, 2.6vw, 22px);
+    line-height:1.6;
+    color:var(--paper);
+    max-width:420px;
+    margin:0 auto;
+    font-weight:400;
+  }
+  .cover-sub{
+    margin-top:34px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.15em;
+    color:rgba(241,233,216,0.55);
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:34px; left:50%; transform:translateX(-50%);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:rgba(241,233,216,0.5);
+    letter-spacing:.2em;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue span{
+    width:1px; height:34px; background:linear-gradient(var(--brass), transparent);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.3} 50%{opacity:1}}
+
+  /* ===== TICKET PERFORATION ===== */
+  .perf{
+    height:26px;
+    background:
+      radial-gradient(circle 7px at 20px 0, transparent 7px, var(--paper) 7.5px) repeat-x,
+      var(--green-darker);
+    background-size:40px 26px;
+  }
+
+  /* ===== SECTION SHELL ===== */
+  section{padding:96px 24px;}
+  .shell{max-width:820px; margin:0 auto;}
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.25em;
+    color:var(--brick);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .section-title{font-size:clamp(30px,4.4vw,44px); color:var(--ink); margin-bottom:12px;}
+  .section-desc{color:var(--ink-soft); font-size:17px; max-width:560px; line-height:1.8; margin-bottom:56px;}
+
+  /* ===== MENU LIST ===== */
+  .menu-item{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:baseline;
+    gap:14px;
+    padding:26px 0;
+    border-bottom:1px solid var(--paper-soft);
+  }
+  .menu-item:first-of-type{border-top:1px solid var(--paper-soft);}
+  .menu-num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--brass);
+    background:var(--green-deep);
+    width:34px; height:34px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .menu-body h3{
+    font-size:22px; color:var(--ink); margin-bottom:6px;
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+  }
+  .menu-body h3 .leader{
+    flex:1;
+    border-bottom:1.5px dotted var(--ink-soft);
+    height:0;
+    min-width:24px;
+    opacity:.5;
+  }
+  .menu-body p{color:var(--ink-soft); font-size:14.5px; line-height:1.7; max-width:520px;}
+  .menu-price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--brick);
+    white-space:nowrap;
+    align-self:start;
+    padding-top:4px;
+  }
+
+  /* ===== WHY (chef's notes) ===== */
+  .why-wrap{background:var(--green-deep); color:var(--paper);}
+  .notes-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:34px;
+  }
+  .note{
+    border-right:2px solid var(--brass);
+    padding-right:20px;
+  }
+  .note .kicker{color:var(--brass-bright);}
+  .note h3{color:var(--paper); font-size:19px; margin-bottom:10px;}
+  .note p{color:rgba(241,233,216,0.75); font-size:14.5px; line-height:1.75;}
+
+  /* ===== PROCESS ===== */
+  .steps{display:flex; flex-direction:column;}
+  .step{
+    display:grid; grid-template-columns:120px 1fr; gap:24px;
+    padding:22px 0;
+    border-top:1px solid var(--paper-soft);
+  }
+  .steps .step:last-child{border-bottom:1px solid var(--paper-soft);}
+  .step-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--brick); letter-spacing:.1em; padding-top:4px;
+  }
+  .step h3{font-size:19px; margin-bottom:6px;}
+  .step p{color:var(--ink-soft); font-size:14.5px; line-height:1.7; max-width:480px;}
+
+  /* ===== CTA ===== */
+  .cta{
+    background:var(--green-darker);
+    color:var(--paper);
+    text-align:center;
+    padding:110px 24px;
+  }
+  .cta .wordmark{font-size:40px; color:var(--brass-bright); display:block; margin-bottom:20px;}
+  .cta h2{color:var(--paper); font-size:clamp(26px,4vw,38px); max-width:600px; margin:0 auto 30px;}
+  .cta-btn{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px; letter-spacing:.08em;
+    color:var(--green-darker);
+    background:var(--brass-bright);
+    padding:16px 38px;
+    border-radius:2px;
+    text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(201,162,75,0.25);}
+  .cta-note{
+    margin-top:22px; font-size:13px; color:rgba(241,233,216,0.5);
+  }
+
+  footer{
+    background:var(--green-darker);
+    color:rgba(241,233,216,0.45);
+    text-align:center;
+    padding:24px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    border-top:1px solid rgba(201,162,75,0.15);
+  }
+
+  @media (max-width:720px){
+    .notes-grid{grid-template-columns:1fr;}
+    .note{border-right:none; border-top:2px solid var(--brass); padding-right:0; padding-top:16px;}
+    .step{grid-template-columns:1fr; gap:6px;}
+    .menu-item{grid-template-columns:auto 1fr; }
+    .menu-price{grid-column:2; padding-top:0; margin-top:-6px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .scroll-cue span{animation:none;}
+    html{scroll-behavior:auto;}
+    .cta-btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-frame">
+      <div class="eyebrow">أجينسي تسويق متخصصة للمطاعم</div>
+      <h1 class="wordmark">لقمة</h1>
+      <div class="cover-rule"></div>
+      <p class="cover-tag">مطاعم بس. من غير تشتيت.</p>
+      <div class="cover-sub">تسويق · إنتاج وتصوير · مواقع وتطبيقات — تحت سقف واحد</div>
+    </div>
+    <div class="scroll-cue"><span></span>القايمة تحت</div>
+  </div>
+
+  <div class="perf"></div>
+
+  <!-- MENU / SERVICES -->
+  <section id="menu" style="background:var(--paper);">
+    <div class="shell">
+      <div class="kicker">القائمة</div>
+      <h2 class="section-title">تلات فرق، تحت سقف واحد</h2>
+      <p class="section-desc">لقمة مش شركة بتبيعلك خدمة واحدة وتخلص. إحنا أجينسي تسويق متكاملة، متخصصة في المطاعم بس.</p>
+
+      <div class="menu-item">
+        <div class="menu-num">01</div>
+        <div class="menu-body">
+          <h3>استشارة مجانية<span class="leader"></span></h3>
+          <p>تقييم صريح لحضوركم الرقمي الحالي — إزاي العميل بيشوفكم أونلاين دلوقتي، وإيه اللي ناقص.</p>
+        </div>
+        <div class="menu-price">على حسابنا</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-num">02</div>
+        <div class="menu-body">
+          <h3>فريق التسويق<span class="leader"></span></h3>
+          <p>إدارة كاملة لصفحات السوشيال ميديا، استراتيجية محتوى، وحملات إعلانية مدروسة لجذب عملاء جدد.</p>
+        </div>
+        <div class="menu-price">شهري</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-num">03</div>
+        <div class="menu-body">
+          <h3>فريق الإنتاج<span class="leader"></span></h3>
+          <p>تصوير وفيديو احترافي للأكل والمكان، وإنتاج إعلانات جاهزة للنشر — فريق بروداكشن كامل مش مصور لوحده.</p>
+        </div>
+        <div class="menu-price">بالمشروع</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-num">04</div>
+        <div class="menu-body">
+          <h3>فريق الهندسة<span class="leader"></span></h3>
+          <p>بناء موقع إلكتروني أو تطبيق خاص بمطعمكم — منيو رقمي، حجز، وربط مباشر بالتوصيل.</p>
+        </div>
+        <div class="menu-price">حسب الطلب</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why-wrap">
+    <div class="shell">
+      <div class="kicker">ليه لقمة</div>
+      <h2 class="section-title" style="color:var(--paper);">مش وكالة كبيرة بتتكلم كليشيهات</h2>
+      <div class="notes-grid" style="margin-top:44px;">
+        <div class="note">
+          <div class="kicker">01</div>
+          <h3>متخصصين، مش عموميين</h3>
+          <p>مطاعم بس. مفيش تشتيت بين قطاعات مختلفة — كل خبرتنا موجهة لحاجة واحدة.</p>
+        </div>
+        <div class="note">
+          <div class="kicker">02</div>
+          <h3>تسويق + إنتاج + هندسة</h3>
+          <p>مفيش تنسيق بين شركات مختلفة — تسويق، تصوير وإعلانات، وبناء مواقع وتطبيقات، كله جوانا.</p>
+        </div>
+        <div class="note">
+          <div class="kicker">03</div>
+          <h3>إمكانيات بسيطة، نتيجة واضحة</h3>
+          <p>باقات مصممة لميزانية مطعم محلي، من غير ما نساوم على الجودة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section style="background:var(--paper);">
+    <div class="shell">
+      <div class="kicker">من المطبخ للسكرين</div>
+      <h2 class="section-title">إزاي بنشتغل</h2>
+      <div class="steps" style="margin-top:20px;">
+        <div class="step">
+          <div class="step-label">STEP 01</div>
+          <div><h3>نزوركم ونشوف المطعم</h3><p>نتعرف على هوية المطعم، المنيو، والجمهور المستهدف قبل ما نحرك خط كود.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-label">STEP 02</div>
+          <div><h3>تشتغل التلات فرق مع بعض</h3><p>تصوير وإنتاج، خطة تسويق، وبناء الموقع أو التطبيق — بالتوازي، مش الواحد وراء التاني.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-label">STEP 03</div>
+          <div><h3>نطلق ونفضل معاكم</h3><p>الحملة تشتغل، ونكمل إدارة السوشيال ميديا والمحتوى بشكل مستمر بعد الإطلاق.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <span class="wordmark">لقمة</span>
+    <h2>عايز حضور رقمي يليق بأكل بتقدمه بكل فخر؟</h2>
+    <a class="cta-btn" href="https://wa.me/201007137720" target="_blank" rel="noopener">ابدأ المحادثة</a>
+    <div class="cta-note">هنرد عليكم على واتساب خلال 24 ساعة</div>
+  </div>
+
+  <footer>لقمة — استوديو رقمي للمطاعم · مصر</footer>
+
+</body>
+</html>
